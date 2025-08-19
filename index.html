@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Workout Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <button class="settings-btn" onclick="openSettings()">Settings</button>
+  <h1>Workout Tracker</h1>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Settings</h3>
+      <div class="row">
+        <label for="defaultUnit">Default Unit</label>
+        <select id="defaultUnit">
+          <option value="kg">kg</option>
+          <option value="lbs">lbs</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="appearance">Appearance</label>
+        <select id="appearance">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      <div class="row" style="justify-content:flex-end; gap:8px;">
+        <button onclick="saveSettings()">Save</button>
+        <button onclick="closeSettings()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- LEFT: History -->
+    <div class="history-panel">
+      <h2>History</h2>
+      <div id="history"></div>
+    </div>
+
+    <!-- MIDDLE: Logger -->
+    <div class="main-panel">
+      <h2>Log Workout</h2>
+      <!-- Live total workout time -->
+      <div id="workoutTotalTimer" class="total-timer">Total Time: 00:00</div>
+      
+      <div class="buttons">
+        <button onclick="addExercise()">+ Add Exercise</button>
+        <button onclick="addBreak()">+ Add Break</button>
+        <button onclick="saveWorkout()">Save Workout</button>
+        <button onclick="startWorkout()" id="startWorkoutBtn" data-active="false">Start Workout</button>
+        <button onclick="cancelEdit()" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+      </div>
+
+      <table id="workoutTable">
+        <tr>
+          <th class="time-col">Time</th>
+          <th>Exercise</th>
+          <th>Sets</th>
+          <th>Reps</th>
+          <th>Weight</th>
+          <th>Difficulty (1-10)</th>
+          <th>Notes</th>
+          <th>Remove</th>
+          <th class="done-col">Done</th>
+        </tr>
+      </table>
+    </div>
+
+    <!-- RIGHT: Progress -->
+    <div class="progress-panel">
+      <h2>Progress</h2>
+
+      <div class="progress-controls">
+        <label for="exerciseSelect">Show:</label>
+        <select id="exerciseSelect" onchange="renderProgress()">
+          <option value="__all">All exercises</option>
+        </select>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="difficultyChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <canvas id="weightChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
